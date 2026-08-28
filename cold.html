@@ -3,12 +3,9 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>CODE BREAKER · LUMINA</title>
+    <title>CODE BREAKER </title>
 <style>
-        /* ============================================================
-           LUMINA — ULTRA PREMIUM DESIGN (V4 FIXED)
-           ============================================================ */
-
+        
         * {
             margin: 0;
             padding: 0;
@@ -1559,7 +1556,7 @@
             </div>
             <div class="door-title">
                 <div class="main">CODE BREAKER</div>
-                <div class="sub">✦ LUMINA · ULTIMATE PLAYER ✦</div>
+                <div class="sub">✦ CODE BREAKER · ULTIMATE PLAYER ✦</div>
             </div>
             <div class="sparkles">
                 <div class="sparkle"></div>
@@ -1660,7 +1657,7 @@
             <div class="brand">
                 <div class="logo">✦</div>
                 <div>
-                    <h1>LUMINA</h1>
+                    <h1>CODE BREAKER</h1>
                     <div class="sub">Ultimate Player</div>
                 </div>
                 <span class="stat-badge" style="margin-left:auto;">v4</span>
@@ -1753,11 +1750,11 @@
 
     <script>
         // ============================================================
-        // LUMINA — ULTIMATE ENGINE (V4 FIXED)
+        // CODE BREAKER — ULTIMATE ENGINE (V4 FIXED)
         // ============================================================
 
         // ─── INDEXEDDB HELPERS ────────────────────────────────────────
-        const DB_NAME = 'lumina_v4';
+        const DB_NAME = 'CODE BREAKER_v4';
         const DB_VERSION = 1;
         const STORE_TRACKS = 'tracks';
         const STORE_PLAYLISTS = 'playlists';
@@ -2082,7 +2079,7 @@
                 btn.classList.toggle('active', btn.dataset.theme === name);
             });
             moodDisplay.textContent = '✦ ' + name.charAt(0).toUpperCase() + name.slice(1);
-            localStorage.setItem('lumina_theme', name);
+            localStorage.setItem('CODE BREAKER_theme', name);
             beatRing.style.borderColor = accent;
             beatRing.style.boxShadow = `0 0 100px ${glow}, inset 0 0 100px ${glow}`;
         }
@@ -2932,7 +2929,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'lumina_library_' + new Date().toISOString().slice(0, 10) + '.json';
+            a.download = 'CODE BREAKER_library_' + new Date().toISOString().slice(0, 10) + '.json';
             a.click();
             URL.revokeObjectURL(url);
             showToast('✅ Exported ' + exported.length + ' tracks', 100);
@@ -3182,7 +3179,7 @@
 
         // ─── RESET LIBRARY ───────────────────────────────────────────
         resetLibBtn.addEventListener('click', async () => {
-            if (!confirm('⚠️ Reset the entire Lumina library? This deletes all tracks and playlists and resets saved settings.')) return;
+            if (!confirm('⚠️ Reset the entire CODE BREAKER library? This deletes all tracks and playlists and resets saved settings.')) return;
             try {
                 audioEl.pause();
                 isPlaying = false;
@@ -3214,8 +3211,8 @@
                 loopBtn.classList.remove('toggle-on');
                 calmBtn.classList.remove('lofi-active');
                 document.body.classList.remove('lofi-mode');
-                localStorage.removeItem('lumina_state');
-                localStorage.removeItem('lumina_theme');
+                localStorage.removeItem('CODE BREAKER_state');
+                localStorage.removeItem('CODE BREAKER_theme');
                 currentTheme = 'aurora';
                 applyTheme('aurora');
                 managerSelected.clear();
@@ -3446,7 +3443,7 @@
         }
 
         function saveState() {
-            localStorage.setItem('lumina_state', JSON.stringify({
+            localStorage.setItem('CODE BREAKER_state', JSON.stringify({
                 currentIndex,
                 shuffle,
                 repeat,
@@ -3461,7 +3458,7 @@
 
         function loadState() {
             try {
-                const s = localStorage.getItem('lumina_state');
+                const s = localStorage.getItem('CODE BREAKER_state');
                 if (!s) return;
                 const o = JSON.parse(s);
                 currentIndex = o.currentIndex ?? -1;
@@ -3481,7 +3478,7 @@
                     calmBtn.classList.add('lofi-active');
                     document.body.classList.add('lofi-mode');
                 }
-                const savedTheme = ['aurora','sunset','phonk','cyber','mono'].includes(localStorage.getItem('lumina_theme')) ? localStorage.getItem('lumina_theme') : 'aurora';
+                const savedTheme = ['aurora','sunset','phonk','cyber','mono'].includes(localStorage.getItem('CODE BREAKER_theme')) ? localStorage.getItem('CODE BREAKER_theme') : 'aurora';
                 applyTheme(savedTheme);
             } catch (e) {}
         }
