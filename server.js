@@ -12,8 +12,11 @@ const HOST = '0.0.0.0';
 // Do not expose server, config, dependency, or hidden files over HTTP.
 const BLOCKED_FILES = new Set([
   '/server.js',
+  '/build.mjs',
+  '/vercel.json',
   '/package.json',
   '/package-lock.json',
+  '/bun.lock',
   '/metadata.json',
   '/README.md',
 ]);
